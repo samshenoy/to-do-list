@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Daylist — To-Do</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Daylist home"><span class="brand-mark">✓</span> daylist</a>
+      <span class="date-label" id="todayLabel"></span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">A LITTLE PROGRESS, EVERY DAY</p>
+      <h1>Make today <span>count.</span></h1>
+      <p class="subtitle">A calm space to organise your tasks and get things done.</p>
+    </section>
+
+    <section class="todo-card" aria-label="To-do list">
+      <form id="taskForm" class="task-form">
+        <label class="sr-only" for="taskInput">Add a task</label>
+        <input id="taskInput" type="text" maxlength="200" placeholder="What needs to get done?" autocomplete="off" required>
+        <button type="submit" class="add-button">Add task <span aria-hidden="true">＋</span></button>
+      </form>
+
+      <div class="list-toolbar">
+        <div>
+          <h2>Your tasks <span id="taskCount" class="count">0</span></h2>
+          <p id="progressText" class="progress-text">A fresh start. Add your first task.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter active" data-filter="all" type="button">All</button>
+          <button class="filter" data-filter="active" type="button">Pending</button>
+          <button class="filter" data-filter="completed" type="button">Done</button>
+        </div>
+      </div>
+
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">✦</div>
+        <strong>Nothing here just yet</strong>
+        <p>Add a task above and it will show up here.</p>
+      </div>
+      <div class="card-footer">
+        <span id="remainingText">0 tasks left</span>
+        <button id="clearCompleted" class="clear-button" type="button" disabled>Clear completed</button>
+      </div>
+    </section>
+    <p id="statusMessage" class="status-message" role="status"></p>
+    <footer>Built to help you focus on what matters.</footer>
+  </main>
+</body>
+</html>
