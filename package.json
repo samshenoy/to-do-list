@@ -1,0 +1,7 @@
+{
+  "name": "simple-todo-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple full-stack to-do list using Node.js and vanilla HTML, CSS and JavaScript.",
+  "scripts": { "start": "node server.js" }
+}
